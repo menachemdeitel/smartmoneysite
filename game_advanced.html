@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-3">
+  <h2 class="mb-3">{% if lang=='he' %}סימולציית השקעות מתקדמת{% else %}Advanced Investment Simulator{% endif %}</h2>
+  <p>{% if lang=='he' %}בחרו חלוקת נכסים, השקעה חודשית ופרמטרים — והפעילו סימולציה המבוססת על Monte Carlo.{% else %}Choose portfolio allocation, monthly contributions and run a Monte Carlo simulation.{% endif %}</p>
+  <canvas id="simChart" style="height:360px;"></canvas>
+  <button id="runBtn" class="btn btn-primary mt-3">{% if lang=='he' %}הרץ סימולציה{% else %}Run Simulation{% endif %}</button>
+  <div class="mt-3">
+    <p>{% if lang=='he' %}ממוצע סופי:{% else %}Mean Final Value:{% endif %} <strong id="meanVal">-</strong></p>
+    <p>{% if lang=='he' %}חציון:{% else %}Median:{% endif %} <strong id="medianVal">-</strong></p>
+    <p>{% if lang=='he' %}אחוז שהרוויחו:{% else %}Profitable runs:%{% endif %} <strong id="pctProfitable">-</strong></p>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+function randn_bm() {
+  let u = 0, v = 0;
+  while(u === 0) u = Math.random();
+  while(v === 0) v = Math.random();
+  return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+}
+function monthlyReturn(muAnnual, sigmaAnnual) {
+  const mu = muAnnual/12;
+  const sigma = sigmaAnnual/Math.sqrt(12);
+  const z = randn_bm();
+  return Math.exp(mu + sigma*z) - 1;
+}
+function runSimulation(runs=100, years=20, initial=10000, contrib=200) {
+  const months = years*12;
+  const assets = { stocks:{mu:0.07,sigma:0.16}, bonds:{mu:0.03,sigma:0.06}, cash:{mu:0.01,sigma:0.01} };
+  const results = [];
+  const allSeries = [];
+  for(let r=0;r<runs;r++){
+    let value = initial;
+    const series=[value];
+    for(let m=1;m<=months;m++){
+      value+=contrib;
+      let ret=0;
+      ret+=0.6*monthlyReturn(assets.stocks.mu, assets.stocks.sigma);
+      ret+=0.3*monthlyReturn(assets.bonds.mu, assets.bonds.sigma);
+      ret+=0.1*monthlyReturn(assets.cash.mu, assets.cash.sigma);
+      value*=(1+ret);
+      series.push(value);
+    }
+    results.push(series[series.length-1]);
+    allSeries.push(series);
+  }
+  return {allSeries,results,months};
+}
+let simChart=null;
+document.getElementById('runBtn').addEventListener('click',()=>{
+  const res=runSimulation();
+  const labels=Array.from({length:res.months+1},(_,i)=>(i/12).toFixed(1));
+  if(simChart) simChart.destroy();
+  simChart=new Chart(document.getElementById('simChart'),{
+    type:'line',
+    data:{labels,datasets:res.allSeries.slice(0,20).map(s=>({data:s,borderColor:'rgba(0,0,0,0.1)',borderWidth:1,pointRadius:0}))},
+    options:{scales:{y:{ticks:{callback:v=>v.toLocaleString()}}},plugins:{legend:{display:false}}}
+  });
+  const mean=res.results.reduce((a,b)=>a+b,0)/res.results.length;
+  const sorted=res.results.slice().sort((a,b)=>a-b);
+  const median=sorted[Math.floor(sorted.length/2)];
+  const profitable=sorted.filter(v=>v>10000).length/sorted.length*100;
+  document.getElementById('meanVal').innerText=Math.round(mean).toLocaleString();
+  document.getElementById('medianVal').innerText=Math.round(median).toLocaleString();
+  document.getElementById('pctProfitable').innerText=Math.round(profitable)+'%';
+});
+</script>
+{% endblock %}

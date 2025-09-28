@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <div class="card p-3 mb-3">
+      <h1>{% if lang=='he' %}ברוכים הבאים ל-Smart Money{% else %}Welcome to Smart Money{% endif %}</h1>
+      <p>{% if lang=='he' %}אתר ללימוד פיננסים לדור הצעיר — טיפים, משחקים, מחשבונים ויותר.{% else %}A simple finance site for young people — tips, games, calculators and more.{% endif %}</p>
+    </div>
+    <div class="card p-3">
+      <h4>{% if lang=='he' %}מה לעשות עכשיו{% else %}Get started{% endif %}</h4>
+      <a href="/budget" class="btn btn-primary me-2">{% if lang=='he' %}ניהול תקציב{% else %}Budget{% endif %}</a>
+      <a href="/tips" class="btn btn-secondary me-2">{% if lang=='he' %}שאלון{% else %}Quiz{% endif %}</a>
+      <a href="/game" class="btn btn-success me-2">{% if lang=='he' %}משחק{% else %}Game{% endif %}</a>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 mb-3">
+      <h5>{% if lang=='he' %}מהירות{% else %}Quick Tools{% endif %}</h5>
+      <ul>
+        <li><a href="/coffee">{% if lang=='he' %}מחשבון קפה{% else %}Coffee Calculator{% endif %}</a></li>
+        <li><a href="/loan">{% if lang=='he' %}מחשבון הלוואה{% else %}Loan Calculator{% endif %}</a></li>
+        <li><a href="/quiz">{% if lang=='he' %}חידון מהיר{% else %}Quick Quiz{% endif %}</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

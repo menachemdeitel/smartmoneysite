@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if lang=='he' %}חידון פיננסי{% else %}Finance Quiz{% endif %}</h2>
+<form method="POST">
+  <p>{% if lang=='he' %}מה עדיף?{% else %}What's better?{% endif %}</p>
+  <div><input type="radio" name="q1" value="save"> {% if lang=='he' %}לשמור{% else %}Save{% endif %}</div>
+  <div><input type="radio" name="q1" value="spend"> {% if lang=='he' %}לבזבז{% else %}Spend{% endif %}</div>
+  <p>{% if lang=='he' %}מה מסוכן יותר?{% else %}What is riskier?{% endif %}</p>
+  <div><input type="radio" name="q2" value="stocks"> {% if lang=='he' %}מניות{% else %}Stocks{% endif %}</div>
+  <div><input type="radio" name="q2" value="bonds"> {% if lang=='he' %}אג"ח{% else %}Bonds{% endif %}</div>
+  <button class="btn btn-primary mt-2" type="submit">{% if lang=='he' %}בדוק{% else %}Check{% endif %}</button>
+</form>
+{% if score is not none %}
+<div class="alert alert-info mt-3">{% if lang=='he' %}התוצאה שלך: {{ score }}{% else %}Your score: {{ score }}{% endif %}</div>
+{% endif %}
+{% endblock %}

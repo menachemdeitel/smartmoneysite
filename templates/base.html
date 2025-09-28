@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart Money Upgraded</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    body.dark { background:#121212; color:#e6e6e6; }
+    .card.dark { background:#1e1e1e; border-color:#333; }
+    .btn-toggle { cursor:pointer; }
+    .dir-rtl { direction: rtl; }
+  </style>
+</head>
+<body id="body">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">Smart Money</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="/budget">{% if lang=='he' %}תקציב{% else %}Budget{% endif %}</a></li>
+        <li class="nav-item"><a class="nav-link" href="/tips">{% if lang=='he' %}טיפים{% else %}Tips{% endif %}</a></li>
+        <li class="nav-item"><a class="nav-link" href="/invest">{% if lang=='he' %}השקעות{% else %}Invest{% endif %}</a></li>
+        <li class="nav-item"><a class="nav-link" href="/game">{% if lang=='he' %}משחק{% else %}Game{% endif %}</a></li>
+        <li class="nav-item"><a class="nav-link" href="/coffee">{% if lang=='he' %}קפה{% else %}Coffee{% endif %}</a></li>
+        <li class="nav-item"><a class="nav-link" href="/quiz">{% if lang=='he' %}חידון{% else %}Quiz{% endif %}</a></li>
+        <li class="nav-item"><a class="nav-link" href="/loan">{% if lang=='he' %}מחשבון הלוואה{% else %}Loan Calc{% endif %}</a></li>
+      </ul>
+      <div class="d-flex align-items-center">
+        <div class="me-3">
+          <a href="{{ url_for('set_language', lang='he') }}" class="text-white">עברית</a> | 
+          <a href="{{ url_for('set_language', lang='en') }}" class="text-white">EN</a>
+        </div>
+        <div class="form-check form-switch text-white me-2">
+          <input class="form-check-input" type="checkbox" id="darkToggle">
+          <label class="form-check-label text-white" for="darkToggle">Dark</label>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="container my-4" id="main">
+  {% block content %}{% endblock %}
+</main>
+<footer class="bg-light text-center py-3 mt-4" id="footer">
+  <div class="container">
+    <small>© Smart Money • Built with ❤️ • Upgrade package</small>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Dark mode using localStorage
+  const body = document.getElementById('body');
+  const darkToggle = document.getElementById('darkToggle');
+  const stored = localStorage.getItem('sm_dark');
+  if(stored==='1'){ body.classList.add('dark'); darkToggle.checked = true; document.getElementById('footer').classList.add('bg-dark','text-white'); }
+  darkToggle && darkToggle.addEventListener('change', function(){
+    if(this.checked){ body.classList.add('dark'); localStorage.setItem('sm_dark','1'); document.getElementById('footer').classList.add('bg-dark','text-white'); }
+    else { body.classList.remove('dark'); localStorage.removeItem('sm_dark'); document.getElementById('footer').classList.remove('bg-dark','text-white'); }
+  });
+  // set RTL for Hebrew
+  (function(){
+    const lang = "{{ lang }}";
+    if(lang === 'he'){
+      document.documentElement.lang = 'he';
+      document.getElementById('main').classList.add('dir-rtl');
+    }
+  })();
+</script>
+</body>
+</html>

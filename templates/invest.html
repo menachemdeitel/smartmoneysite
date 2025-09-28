@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if lang=='he' %}השקעות בסיסיות{% else %}Basic Investments{% endif %}</h2>
+<div class="row">
+  <div class="col-md-6">
+    <div class="card p-3 mb-3">
+      <h5>ETF / קרן סל</h5>
+      <p>פיזור, עלות נמוכה.</p>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3 mb-3">
+      <h5>אג"ח / Bonds</h5>
+      <p>הכנסה קבועה וסיכון נמוך יותר.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

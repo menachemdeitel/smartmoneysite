@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if lang=='he' %}שאלון השקעות{% else %}Investment Quiz{% endif %}</h2>
+<form method="POST">
+  <div class="mb-2">
+    <label class="form-label">{% if lang=='he' %}אתה מעדיף בטוח או מסוכן?{% else %}Do you prefer safe or risky?{% endif %}</label>
+    <select name="q1" class="form-select">
+      <option value="safe">{% if lang=='he' %}בטוח{% else %}Safe{% endif %}</option>
+      <option value="risky">{% if lang=='he' %}מסוכן{% else %}Risky{% endif %}</option>
+    </select>
+  </div>
+  <div class="mb-2">
+    <label class="form-label">{% if lang=='he' %}השקעה קצרה או ארוכה?{% else %}Short or Long term?{% endif %}</label>
+    <select name="q2" class="form-select">
+      <option value="short">{% if lang=='he' %}קצרה{% else %}Short{% endif %}</option>
+      <option value="long">{% if lang=='he' %}ארוכה{% else %}Long{% endif %}</option>
+    </select>
+  </div>
+  <button class="btn btn-primary" type="submit">{% if lang=='he' %}שלח{% else %}Submit{% endif %}</button>
+</form>
+{% if result %}
+<div class="alert alert-info mt-3">{% if lang=='he' %}תוצאה: {{ result }}{% else %}Result: {{ result }}{% endif %}</div>
+{% endif %}
+<hr>
+<h4>{% if lang=='he' %}טיפים מהירים{% else %}Quick tips{% endif %}</h4>
+<ul>
+  <li>התחל לחסוך מוקדם</li>
+  <li>פזר השקעות</li>
+  <li>אל תנסה לתזמן את השוק</li>
+</ul>
+{% endblock %}

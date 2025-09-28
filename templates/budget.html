@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if lang=='he' %}ניהול תקציב{% else %}Budget Manager{% endif %}</h2>
+<div class="card p-3 mb-3">
+  <form id="expenseForm">
+    <div class="row g-2">
+      <div class="col"><input id="item" placeholder="{% if lang=='he' %}קטגוריה{% else %}Category{% endif %}" class="form-control"></div>
+      <div class="col"><input id="amount" type="number" placeholder="{% if lang=='he' %}סכום{% else %}Amount{% endif %}" class="form-control"></div>
+      <div class="col-auto"><button class="btn btn-primary" id="addBtn" type="button">{% if lang=='he' %}הוסף{% else %}Add{% endif %}</button></div>
+    </div>
+  </form>
+  <hr>
+  <canvas id="budgetChart" style="max-width:400px"></canvas>
+  <hr>
+  <h5>{% if lang=='he' %}טבלת הוצאות{% else %}Expenses Table{% endif %}</h5>
+  <table class="table" id="expensesTable">
+    <thead><tr><th>#</th><th>{% if lang=='he' %}קטגוריה{% else %}Category{% endif %}</th><th>{% if lang=='he' %}סכום{% else %}Amount{% endif %}</th><th></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <button class="btn btn-warning" id="clearAll">{% if lang=='he' %}נקה הכל{% else %}Clear All{% endif %}</button>
+</div>
+
+<script>
+// budget manager using localStorage
+const LS_KEY = 'sm_expenses_v1';
+function load(){ return JSON.parse(localStorage.getItem(LS_KEY)||'[]'); }
+function save(arr){ localStorage.setItem(LS_KEY, JSON.stringify(arr)); }
+function render(){ 
+  const arr = load();
+  const tbody = document.querySelector('#expensesTable tbody');
+  tbody.innerHTML='';
+  arr.forEach((e,i)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${i+1}</td><td>${e.item}</td><td>${e.amount}</td><td><button class='btn btn-sm btn-danger' data-i='${i}'>X</button></td>`;
+    tbody.appendChild(tr);
+  });
+  updateChart();
+}
+document.getElementById('addBtn').addEventListener('click', ()=>{
+  const item = document.getElementById('item').value.trim();
+  const amount = Number(document.getElementById('amount').value||0);
+  if(!item || !amount){ alert('Enter category and amount'); return; }
+  const arr = load(); arr.push({item, amount}); save(arr); render();
+  document.getElementById('item').value=''; document.getElementById('amount').value='';
+});
+document.getElementById('expensesTable').addEventListener('click', (e)=>{
+  if(e.target.dataset.i){
+    const i = Number(e.target.dataset.i);
+    const arr = load(); arr.splice(i,1); save(arr); render();
+  }
+});
+document.getElementById('clearAll').addEventListener('click', ()=>{ if(confirm('Clear all expenses?')){ localStorage.removeItem(LS_KEY); render(); } });
+
+// Chart
+const ctx = document.getElementById('budgetChart');
+let chart = null;
+function updateChart(){
+  const arr = load();
+  const labels = arr.map(x=>x.item);
+  const data = arr.map(x=>x.amount);
+  if(chart) chart.destroy();
+  chart = new Chart(ctx, { type:'pie', data:{ labels, datasets:[{ data, backgroundColor: labels.map((_,i)=>['#4caf50','#ff9800','#2196f3','#9c27b0','#f44336'][i%5]) }] } });
+}
+// init
+render();
+</script>
+{% endblock %}

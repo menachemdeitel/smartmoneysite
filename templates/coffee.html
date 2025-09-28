@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if lang=='he' %}מחשבון קפה{% else %}Coffee Calc{% endif %}</h2>
+<form method="POST">
+  <div class="mb-2"><label>{% if lang=='he' %}מחיר לקפה{% else %}Price per coffee{% endif %}</label><input name="price" step="0.01" class="form-control"></div>
+  <div class="mb-2"><label>{% if lang=='he' %}כמה פעמים ביום{% else %}Times per day{% endif %}</label><input name="freq" class="form-control" type="number"></div>
+  <button class="btn btn-primary" type="submit">{% if lang=='he' %}חשב{% else %}Calculate{% endif %}</button>
+</form>
+{% if result is not none %}
+<div class="alert alert-info mt-3">{% if lang=='he' %}עלות שנתית: ₪{{ result }}{% else %}Yearly cost: ${{ result }}{% endif %}</div>
+{% endif %}
+{% endblock %}
